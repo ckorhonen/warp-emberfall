@@ -1,6 +1,6 @@
 # Emberfall
 
-Fly through a shower of incandescent fragments. Crosswinds scatter the sparks in every direction, and close passes bloom into soft amber light.
+Fly through a rolling storm of glowing fragments. Tiny sparks tumble across your path while larger cinders flare into focus and whip past.
 
 ![Emberfall rendered in Metal](Docs/preview.jpg)
 

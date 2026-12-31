@@ -69,21 +69,33 @@ fragment half4 skyFragment(float4 pos [[position]],constant FlightUniforms &u [[
     float2 q=(pos.xy-u.resolution*(.5+ef2_bearing(t,u.mode)))/min(u.resolution.x,u.resolution.y);
     float r=length(q);
     float z=log2(r+.066)-t*.81;
-    float2 d=ef2_rotate(q*rsqrt(.005+dot(q,q)),.31*sin(z*1.04)+.16*t);
+    float2 d=ef2_rotate(q*rsqrt(.005+dot(q,q)),.31*sin(z*1.04)+.16*t+.09*sin(t*.27));
     float2 a=ef2_turbulence(noise,d*2.64+float2(-.77,.67)*z);
     float2 b=ef2_turbulence(noise,d*5.45+a*.86+float2(1.37,.32)*z);
     float2 dust=ef2_turbulence(noise,d*14.4+b*1.08+float2(1.78,-3.2)*z);
     float2 cinder=ef2_turbulence(noise,d*36.+dust*.8+float2(3.67,-4.23)*z);
+    // A second, slower depth sheet keeps the clouds from collapsing into a
+    // perfect radial tunnel. It rolls across the sightline while the main
+    // sheet rushes forward, producing broad red pockets and broken seams.
+    float2 sheet=ef2_rotate(q*1.72+float2(.19*t,-.13*t),.18*sin(t*.23));
+    float2 haze=ef2_turbulence(noise,sheet+float2(.43,-.71)*z);
+    float2 knots=ef2_turbulence(noise,sheet*4.1+haze*.77+float2(-.27*t,.22*t));
     float warm=smoothstep(-.39,.34,.69*a.y+.42*b.x+.21*dust.y);
     float ridge=abs(a.x+.42*b.y+.25*dust.x+.107*cinder.y);
     float arc=(exp2(-26.*ridge)+.64*exp2(-5.5*ridge))*powr(warm,3.1);
     float flicker=.68+.32*sin(1.47*t+2.7*d.x);
     float rim=smoothstep(.114,.47,r+.104*a.x);
+    float pocket=smoothstep(.03,.72,.66*haze.y+.43*knots.x+.18*dust.x);
+    float seam=abs(knots.y+.35*haze.x+.12*cinder.x);
+    float broken=exp2(-18.*seam)*smoothstep(.12,.72,pocket);
     float3 sky=float3(.08,.026,.032);
     sky+=float3(.172,.031,.024)*(.26+.74*rim)*(warm+.35+.21*b.x);
-    sky+=float3(.64,.18,.12)*(.13+flicker)*rim*arc*u.glow;
+    sky+=float3(.46,.13,.093)*(.13+flicker)*rim*arc*u.glow;
     sky+=float3(.147,.058,.042)*smoothstep(.15,.67,b.y+.58*a.x+.19*dust.y)*rim;
     sky+=float3(.048,.033,.046)*smoothstep(.04,.7,-a.y+b.x);
+    sky+=float3(.115,.013,.010)*(.18+.82*pocket)*smoothstep(.055,.72,r+.08*haze.x);
+    sky+=float3(.32,.046,.016)*broken*(.25+.75*rim)*u.glow;
+    sky+=float3(.18,.024,.012)*smoothstep(.22,.88,knots.y+.45*haze.y)*rim;
     return half4(half3(finishColor(sky,u)),1.);
 }
 constant float ef2_tau = 6.28318530718;
@@ -106,15 +118,22 @@ struct Fragment {
     float3 fire [[flat]];
     float intensity [[flat]];
     float prism [[flat]];
+    float focus [[flat]];
+    float skew [[flat]];
 };
 
 // A particle has a fixed world-space offset and a transverse velocity. Its
 // exposure follows both radial acceleration and the roll of the debris field.
 float2 projectSpark(float3 path,float2 wind,float phase,float t,float drift) {
     float radius=path.y/(1.36-phase);
-    float bearing=path.x+path.z*phase+.32*sin(t*.79+path.x);
+    float bearing=path.x+path.z*phase+.32*sin(t*.79+path.x)
+                +.11*sin(t*.37+path.z*2.3+phase*4.7)
+                +.055*sin(t*.91+path.x*3.1-phase*8.2);
     float2 center=float2(cos(bearing),sin(bearing))*radius;
-    return center+wind*(phase-.34)+float2(0.,drift)*phase;
+    float2 curl=float2(sin(t*.43+path.z*1.9+phase*5.4),
+                       cos(t*.31-path.z*1.4+phase*4.1));
+    return center+wind*(phase-.34)+curl*(.018+.072*phase)
+         +float2(0.,drift)*phase;
 }
 vertex Fragment starVertex(uint v [[vertex_id]],uint i [[instance_id]],constant FlightUniforms &u [[buffer(0)]]) {
     float t=u.time+64.*u.epoch;
@@ -136,15 +155,16 @@ vertex Fragment starVertex(uint v [[vertex_id]],uint i [[instance_id]],constant 
     float2 side=float2(-axis.y,axis.x);
     float radius=ef2_rand(k+7);
     float focus=powr(radius,9.);
-    float radiusPx=(.00234+.0037*radius+.021*focus)*size/z;
-    float streak=.153*length(delta)*size;
-    float2 axes=float2(radiusPx*1.63+streak,radiusPx);
+    float radiusPx=(.00182+.0031*radius+.023*focus)*size/z;
+    float streak=.129*length(delta)*size*(.72+.28*ef2_rand(k+11));
+    float2 axes=float2(radiusPx*mix(1.43,2.46,ef2_rand(k+12))+streak,radiusPx);
     float2 corner=float2(v&1u,v>>1u)*2.-1.;
     float2 pixel=eye+(a*.71+b*.29)*size+3.4*(axis*corner.x*axes.x+side*corner.y*axes.y);
     float near=smoothstep(.24,.98,phase);
     float heat=ef2_rand(k+8);
-    float3 c=heat<.28?float3(.98,.72,.66):float3(1.,.236+.124*heat,.125);
-    float energy=(.215+1.16*powr(ef2_rand(k+9),1.45))*(.37+.53*near+.19*focus);
+    float3 c=heat<.14?float3(1.,.77,.46):
+             (heat<.72?float3(1.,.22+.18*heat,.045):float3(.92,.075,.028));
+    float energy=(.21+1.09*powr(ef2_rand(k+9),1.28))*(.37+.53*near+.24*focus);
     energy*=(.38+.62*smoothstep(.031,.285,length(a)))*smoothstep(0.,.17,phase)*(1.-smoothstep(.86,1.,phase));
     Fragment o;
     o.position=float4((pixel/u.resolution*2.-1.)*float2(1.,-1.),0.,1.);
@@ -152,14 +172,25 @@ vertex Fragment starVertex(uint v [[vertex_id]],uint i [[instance_id]],constant 
     o.fire=c;
     o.intensity=energy;
     o.prism=ef2_rand(k+10);
-    if(ef2_rand(id+2)>.297*u.density || energy<.004) o.position=float4(2.,2.,0.,1.);
+    o.focus=focus;
+    o.skew=ef2_rand(k+13)-.5;
+    if(ef2_rand(id+2)>.319*u.density || energy<.004) o.position=float4(2.,2.,0.,1.);
     return o;
 }
 fragment half4 starFragment(Fragment in [[stage_in]],constant FlightUniforms &u [[buffer(0)]]) {
     float2 p=in.uv;
+    // Each passing fragment has a slightly different leading edge. Only
+    // the nearest scatter into broad, out-of-focus discs.
     float d=dot(p,p);
-    float3 c=in.fire*(1.25*exp2(-1.74*d)+.206*exp2(-.49*d)*u.glow);
-    c+=float3(.89,.656,.426)*exp2(-3.5*d);
+    float2 q=float2(p.x,p.y*(1.+.58*p.x*in.skew));
+    q.y+=.22*in.skew*q.x*q.x;
+    float rim=dot(q,q)+.43*abs(q.x*q.y);
+    float molten=1.-smoothstep(.12,.38+1.18*in.focus,rim);
+    float white=exp2(-3.2*rim);
+    float3 incandescent=float3(1.14,.64,.395)*(.31*molten+.67*white);
+    float3 c=in.fire*(1.08*exp2(-1.74*d)+.155*exp2(-.49*d)*u.glow);
+    c+=incandescent;
+    c+=float3(.38,.112,.042)*exp2(-.39*d)*u.glow;
     if(in.prism>.938) {
         float2 g=p+float2(-.44,.8);
         float2 h=p+float2(.44,-.65);

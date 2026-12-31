@@ -1,6 +1,6 @@
-# Emberfall 1.1 verification
+# Emberfall 1.1 preview 3 verification
 
-Xcode 27.3 built the Mac viewer, tvOS device and simulator Release targets from clean exports. The Mac screen saver and both apps use the same [Metal program](../Resources/Flight.msl).
+Xcode 27.3 built version 1.1 (build 4) of the Mac viewer, tvOS device and simulator Release targets from clean exports. The Mac screen saver and both apps use the same [Metal program](../Resources/Flight.msl).
 
 | Check | Result |
 | --- | --- |
@@ -13,6 +13,6 @@ Xcode 27.3 built the Mac viewer, tvOS device and simulator Release targets from 
 
 [Remote controls](controls.jpg) · [Default flight](preview.jpg)
 
-Metal source SHA-256 `e923df4d950d721f9eb0b0c1d865e00e257c7fafbe5d2148cb9e8120ba928d42`
+Metal source SHA-256 `c48eebea16974f2bce0cfb89dadff6b2fe04c10048a219e093eda995d59f75be`
 
-Rendered 600 frames at 1920 × 1080. Mean GPU time 1.167 ms. The timing covers GPU execution during offscreen capture on the development Mac. A physical Apple TV, a physical Siri Remote, installation through System Settings and the Mac save panel remain untested.
+Rendered 600 frames at 1920 × 1080. Mean GPU time 1.231 ms. The timing covers GPU execution during offscreen capture on the development Mac. A physical Apple TV, a physical Siri Remote, an Intel Mac, installation through System Settings and the Mac save panel remain untested.
