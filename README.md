@@ -1,8 +1,10 @@
 # Emberfall
 
-A shower of hot fragments tumbles through twisting filaments of fire. Bright sparks whip past in the foreground while the clouds boil behind them.
+Fly through a shower of incandescent fragments. Crosswinds scatter the sparks in every direction, and close passes bloom into soft amber light.
 
 ![Emberfall rendered in Metal](Docs/preview.jpg)
+
+[Build checks](Docs/Verification.md) · [Apple TV controls](#apple-tv) · [Mac viewer](#mac-viewer)
 
 ## Mac screen saver
 

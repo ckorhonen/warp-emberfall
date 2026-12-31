@@ -26,56 +26,69 @@ float3 finishColor(float3 rgb, constant FlightUniforms &u) {
 vertex float4 skyVertex(uint v [[vertex_id]]) {
     return float4(float2(v == 1 ? 3. : -1., v == 2 ? 3. : -1.), 0., 1.);
 }
+// Emberfall is an original first-person flight through a deep, incandescent
+// debris storm. The sky is a moving volume of soot and heat; the second pass
+// projects deterministic fragments out of a vanishing point.
 
-// C1 interpolation in each lattice cell. Rotate each octave to hide the axes.
-float2 smoke(texture2d<float> n, float2 x) {
+float2 ef2_smoke(texture2d<float> n, float2 x) {
     float2 f = fract(x);
-    float2 v = floor(x)+f*f*(3.f-2.f*f);
-    return n.sample(tiled,(v+.5f)/256.f).xy-.5f;
+    float2 s = f * f * (3.0 - 2.0 * f);
+    return n.sample(tiled, (floor(x) + s + 0.5) / 256.0).xy - 0.5;
 }
-float2 turbulence(texture2d<float> n, float2 p) {
-    const float2x2 r = float2x2(float2(1.53,1.38),float2(-1.38,1.53));
-    float2 d = smoke(n,p);
-    float a = .54;
-    for (int i=0;i<5;i++) {
-        p = r*p + float2(18.73,31.76);
-        d += a*smoke(n,p);
-        a *= .535;
+
+float2 ef2_turbulence(texture2d<float> n, float2 p) {
+    const float2x2 r = float2x2(float2(1.53, 1.38), float2(-1.38, 1.53));
+    float2 d = ef2_smoke(n, p);
+    float a = 0.54;
+    for (int i = 0; i < 5; ++i) {
+        p = r * p + float2(18.73, 31.76);
+        d += a * ef2_smoke(n, p);
+        a *= 0.535;
     }
     return d;
 }
-// Advect the two sheets against one another. A surface glows where a sheet
-// folds back on itself. The thinner, independent layer lights the near edges.
+
+float2 ef2_bearing(float t, uint mode) {
+    float side = mode == 1u ? -0.034 : (mode == 2u ? 0.034 : 0.0);
+    float rise = mode == 1u ? -0.048 : (mode == 2u ? 0.052 : 0.0);
+    return float2(side + 0.024 * sin(t * 0.17 + 0.4),
+                  rise + 0.020 * cos(t * 0.13 - 0.8));
+}
+
+float2 ef2_rotate(float2 p, float a) {
+    float c = cos(a);
+    float s = sin(a);
+    return float2(c * p.x - s * p.y, s * p.x + c * p.y);
+}
+
+// The dark lane meanders between hot, turbulent ridges. Use the same curved
+// sightline for the background and the particle trajectories.
 fragment half4 skyFragment(float4 pos [[position]],constant FlightUniforms &u [[buffer(0)]],
                            texture2d<float> noise [[texture(1)]]) {
     float t=u.time+64.*u.epoch;
-    float2 q=(pos.xy-.5*u.resolution)/min(u.resolution.x,u.resolution.y);
+    float2 q=(pos.xy-u.resolution*(.5+ef2_bearing(t,u.mode)))/min(u.resolution.x,u.resolution.y);
     float r=length(q);
-    float2 p=q*(2.45/(.61+r))+.28*float2(sin(t*.42),cos(t*.39));
-    float2 plume=turbulence(noise,p*.91+float2(t*.14,-t*.14));
-    float2 roil=turbulence(noise,p*2.1+plume*.88+float2(t*-.28,t*.18));
-    float2 fine=turbulence(noise,p*4.73+.48*roil+float2(.23,-.37)*t);
-    float2 ash=turbulence(noise,p*13.64+.47*fine+float2(.71,.81)*t);
-    float lava=.42*plume.y+.33*roil.x+.12*fine.x+.065*ash.y;
-    float flame=smoothstep(-.19,.59,lava);
-    float shell=abs(.44*plume.x+.38*roil.y+.14*fine.x+.06*ash.x-.023);
-    float sheet=exp2(-shell*19.)+.49*exp2(-shell*125.);
-    float hottest=smoothstep(.21,.73,flame+.18*fine.y);
-    float heat=hottest*(sheet*.87+.59*flame)*(.49+.51*u.glow);
-    float3 c=float3(.053,.016,.032)+float3(.30,.07,.025)*max(.01,.3+lava+.27*roil.y);
-    c+=float3(.17,.014,.01)*smoothstep(.074,.69,plume.x+.4*roil.x);
-    c+=float3(1.14,.18,.057)*heat+float3(.69,.6,.32)*heat*heat;
-    c+=float3(.055,.045,.075)*(.51+ash.x);
-    c*=.70+.3*smoothstep(.14,.94,r);
-    return half4(half3(finishColor(max(c,0.),u)),1.);
+    float z=log2(r+.066)-t*.81;
+    float2 d=ef2_rotate(q*rsqrt(.005+dot(q,q)),.31*sin(z*1.04)+.16*t);
+    float2 a=ef2_turbulence(noise,d*2.64+float2(-.77,.67)*z);
+    float2 b=ef2_turbulence(noise,d*5.45+a*.86+float2(1.37,.32)*z);
+    float2 dust=ef2_turbulence(noise,d*14.4+b*1.08+float2(1.78,-3.2)*z);
+    float2 cinder=ef2_turbulence(noise,d*36.+dust*.8+float2(3.67,-4.23)*z);
+    float warm=smoothstep(-.39,.34,.69*a.y+.42*b.x+.21*dust.y);
+    float ridge=abs(a.x+.42*b.y+.25*dust.x+.107*cinder.y);
+    float arc=(exp2(-26.*ridge)+.64*exp2(-5.5*ridge))*powr(warm,3.1);
+    float flicker=.68+.32*sin(1.47*t+2.7*d.x);
+    float rim=smoothstep(.114,.47,r+.104*a.x);
+    float3 sky=float3(.08,.026,.032);
+    sky+=float3(.172,.031,.024)*(.26+.74*rim)*(warm+.35+.21*b.x);
+    sky+=float3(.64,.18,.12)*(.13+flicker)*rim*arc*u.glow;
+    sky+=float3(.147,.058,.042)*smoothstep(.15,.67,b.y+.58*a.x+.19*dust.y)*rim;
+    sky+=float3(.048,.033,.046)*smoothstep(.04,.7,-a.y+b.x);
+    return half4(half3(finishColor(sky,u)),1.);
 }
-constant float ef_tau = 6.28318530718;
+constant float ef2_tau = 6.28318530718;
 
-float ef_unit(constant FlightUniforms &u) {
-    return max(1.0, min(u.resolution.x, u.resolution.y));
-}
-
-uint ef_hash(uint x) {
+uint ef2_hash(uint x) {
     x ^= x >> 16;
     x *= 0x7feb352du;
     x ^= x >> 15;
@@ -83,86 +96,75 @@ uint ef_hash(uint x) {
     return x ^ (x >> 16);
 }
 
-float ef_rand(uint x) {
-    return float(ef_hash(x) >> 8) * (1.0 / 16777216.0);
+float ef2_rand(uint x) {
+    return float(ef2_hash(x) >> 8) * (1.0 / 16777216.0);
 }
 
-struct EmberfallStar {
+struct Fragment {
     float4 position [[position]];
-    float2 coord;
-    float3 tint [[flat]];
+    float2 uv;
+    float3 fire [[flat]];
     float intensity [[flat]];
+    float prism [[flat]];
 };
 
-vertex EmberfallStar starVertex(uint v [[vertex_id]], uint i [[instance_id]],
-                                constant FlightUniforms &u [[buffer(0)]]) {
-    float t = u.time + 64.0 * u.epoch;
-    uint key0 = ef_hash(i * 0x9e3779b9u + 0x31a4c2d7u);
-    float seed = ef_rand(key0);
-    float rate = mix(.28, .61, ef_rand(key0 + 1u));
-    float cycle = t * rate + seed * 1.7;
-    float life = fract(cycle);
-    uint birth = uint(cycle);
-    uint key = ef_hash(i * 0x632be5abu + birth * 0x85157af5u);
-
-    float startAngle = ef_rand(key + 2u) * ef_tau;
-    float spin = mix(-1.65, 1.65, ef_rand(key + 3u));
-    float angle = startAngle + spin * life + 0.20 * sin(life * 9.0 + ef_rand(key + 4u) * ef_tau);
-    float radius = mix(0.075, 1.16, powr(life, 0.79));
-    float2 radial = float2(cos(angle), sin(angle));
-    float2 tangent = float2(-radial.y, radial.x);
-    float2 center = radial * radius;
-    float direction = u.mode==1u ? -1. : (u.mode==2u ? 1. : 0.);
-    center.y += direction*(life-.26)*.92;
-    center.x += .19*sin(life*3.12+seed*13.);
-    float scale=ef_unit(u)/680.;
-    float size=scale*(.19+powr(ef_rand(key+11u),4.9)*4.6)*(.47+life*1.88);
-
-    // The long axis follows the local flow, while a small radial component
-    // makes each ember tumble instead of forming a uniform ring.
-    float2 axis = normalize(tangent * (0.92 + 0.20 * sin(life * 7.0 + seed * 9.0))
-                         + radial * (0.34 + 0.28 * ef_rand(key + 5u)));
-    axis = normalize(axis + float2(.03, .68*direction));
-    float2 across = float2(-axis.y, axis.x);
-    float streak = size*mix(12.0, 42.0, ef_rand(key + 6u)) * (1.06 - 0.38 * life);
-    float width = size*mix(3.1, 8.5, ef_rand(key + 7u)) * (1.05 - 0.27 * life);
-    float2 corner = float2(float(v & 1u), float(v >> 1u)) * 2.0 - 1.0;
-    float2 pixel = 0.5 * u.resolution + center * ef_unit(u)
-                 + axis * corner.x * streak * 0.5
-                 + across * corner.y * width * 0.5;
-
-    float hue = ef_rand(key + 8u);
-    float3 tint = hue < 0.18 ? float3(1.0, 0.94, 0.78) :
-                  mix(float3(1.0, 0.12, 0.012), float3(1.0, 0.70, 0.095), hue);
-    float strength = mix(0.20, 1.72, powr(ef_rand(key + 9u), 3.8));
-    strength *= smoothstep(0.0, 0.09, life) * (1.0 - smoothstep(0.86, 1.0, life));
-    strength *= 0.78 + 0.22 * sin(life * 13.0 + seed * 19.0);
-
-    EmberfallStar out;
-    out.position = float4((pixel / u.resolution * 2.0 - 1.0) * float2(1.0, -1.0), 0.0, 1.0);
-    out.coord = corner;
-    out.tint = tint;
-    out.intensity = strength;
-    if (float(i) >= clamp(u.density, 0.35, 1.60) * 1170.0
-        || radius > 1.40 || strength < 0.012) {
-        out.position = float4(2.4, 2.4, 0.0, 1.0);
-    }
-    return out;
+// A particle has a fixed world-space offset and a transverse velocity. Its
+// exposure follows both radial acceleration and the roll of the debris field.
+float2 projectSpark(float3 path,float2 wind,float phase,float t,float drift) {
+    float radius=path.y/(1.36-phase);
+    float bearing=path.x+path.z*phase+.32*sin(t*.79+path.x);
+    float2 center=float2(cos(bearing),sin(bearing))*radius;
+    return center+wind*(phase-.34)+float2(0.,drift)*phase;
 }
-
-fragment half4 starFragment(EmberfallStar in [[stage_in]], constant FlightUniforms &u [[buffer(0)]]) {
-    float x = in.coord.x;
-    float y = in.coord.y;
-    float body = exp(-3.1 * x * x - 5.6 * y * y);
-    float core = exp(-10.0 * x * x - 10.0 * y * y);
-    float tail = exp(-5.0 * (x + 0.22) * (x + 0.22) - 2.2 * y * y) * (1.0 - smoothstep(0.30, 1.0, x));
-    float light = 1.63 * in.intensity * (0.72 * body + 0.34 * tail + 0.68 * core);
-    float3 c = in.tint * (0.52 * light + 0.26 * core);
-    c += float3(1.0, 0.91, 0.68) * core * light * 0.88;
-    c *= clamp(u.glow, 0.40, 1.60);
-    c += float3(.93,.21,.055)*body*.31*in.intensity;
-    c = finishColor(max(c, float3(0.0)), u);
-    // Sparks are emissive under ONE / ONE_MINUS_SRC_ALPHA; zero alpha keeps
-    // their RGB additive instead of dimming the furnace cloud behind them.
-    return half4(half3(c), 0.0);
+vertex Fragment starVertex(uint v [[vertex_id]],uint i [[instance_id]],constant FlightUniforms &u [[buffer(0)]]) {
+    float t=u.time+64.*u.epoch;
+    float size=min(u.resolution.x,u.resolution.y);
+    float2 eye=u.resolution*(.5+ef2_bearing(t,u.mode));
+    uint id=ef2_hash(i+751883u);
+    float cycle=t*mix(.38,.92,ef2_rand(id+1))+ef2_rand(id);
+    float phase=fract(cycle);
+    uint k=ef2_hash(id+uint(cycle)*88883u);
+    float z=1.36-phase;
+    float3 path=float3(ef2_tau*ef2_rand(k),mix(.043,.88,ef2_rand(k+1)),mix(-1.83,1.75,ef2_rand(k+2)));
+    float2 wind=(float2(ef2_rand(k+3),ef2_rand(k+4))-.5)*1.15;
+    float drift=u.mode==1u?-.48:(u.mode==2u?.48:0.);
+    float exposure=.025+.125*ef2_rand(k+6);
+    float2 a=projectSpark(path,wind,phase,t,drift);
+    float2 b=projectSpark(path,wind,phase-exposure,t-exposure,drift);
+    float2 delta=a-b;
+    float2 axis=delta/max(length(delta),.000001);
+    float2 side=float2(-axis.y,axis.x);
+    float radius=ef2_rand(k+7);
+    float focus=powr(radius,9.);
+    float radiusPx=(.00234+.0037*radius+.021*focus)*size/z;
+    float streak=.153*length(delta)*size;
+    float2 axes=float2(radiusPx*1.63+streak,radiusPx);
+    float2 corner=float2(v&1u,v>>1u)*2.-1.;
+    float2 pixel=eye+(a*.71+b*.29)*size+3.4*(axis*corner.x*axes.x+side*corner.y*axes.y);
+    float near=smoothstep(.24,.98,phase);
+    float heat=ef2_rand(k+8);
+    float3 c=heat<.28?float3(.98,.72,.66):float3(1.,.236+.124*heat,.125);
+    float energy=(.215+1.16*powr(ef2_rand(k+9),1.45))*(.37+.53*near+.19*focus);
+    energy*=(.38+.62*smoothstep(.031,.285,length(a)))*smoothstep(0.,.17,phase)*(1.-smoothstep(.86,1.,phase));
+    Fragment o;
+    o.position=float4((pixel/u.resolution*2.-1.)*float2(1.,-1.),0.,1.);
+    o.uv=corner*3.4;
+    o.fire=c;
+    o.intensity=energy;
+    o.prism=ef2_rand(k+10);
+    if(ef2_rand(id+2)>.297*u.density || energy<.004) o.position=float4(2.,2.,0.,1.);
+    return o;
+}
+fragment half4 starFragment(Fragment in [[stage_in]],constant FlightUniforms &u [[buffer(0)]]) {
+    float2 p=in.uv;
+    float d=dot(p,p);
+    float3 c=in.fire*(1.25*exp2(-1.74*d)+.206*exp2(-.49*d)*u.glow);
+    c+=float3(.89,.656,.426)*exp2(-3.5*d);
+    if(in.prism>.938) {
+        float2 g=p+float2(-.44,.8);
+        float2 h=p+float2(.44,-.65);
+        c+=float3(.074,.23,.83)*exp2(-2.11*dot(g,g))+float3(.83,.15,.032)*exp2(-1.65*dot(h,h));
+    }
+    c*=(1.-smoothstep(6.,11.5,d))*in.intensity;
+    return half4(half3(finishColor(c,u)),0.);
 }

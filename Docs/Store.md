@@ -2,7 +2,7 @@
 
 **Ride a shower of sparks**
 
-A shower of hot fragments tumbles through twisting filaments of fire. Bright sparks whip past in the foreground while the clouds boil behind them. Send the embers upward, pull them into a downpour or let them tumble through the turbulent current.
+Fly through a shower of incandescent fragments. Crosswinds scatter the sparks in every direction, and close passes bloom into soft amber light. Send the embers upward, pull them into a downpour or let them tumble through the turbulent current.
 
 Each frame is drawn live on your device. On Apple TV, press the center of the remote to choose a preset or fine-tune speed, light and color. Start a sleep timer for a quiet wind-down. On Mac, use full screen for an uninterrupted view, or pause and save a frame as a PNG.
 
