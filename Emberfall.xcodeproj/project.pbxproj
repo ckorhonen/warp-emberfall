@@ -1,0 +1,569 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2444FB0C37A78E12FA3BD98F /* ViewerWindowBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2026A23F0E42BB5DD3C36A43 /* ViewerWindowBridge.swift */; };
+		255844449B0ED103058927C2 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5F234D112F46B1DBC353ACD7 /* PrivacyInfo.xcprivacy */; };
+		2BC42249D196351BAC8ABFE1 /* FlightRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B27E1BF6AD7E125DE181394E /* FlightRenderer.swift */; };
+		334B2B49FC10E9F59424327C /* ViewerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A816087167A95BEAAA5449E6 /* ViewerApp.swift */; };
+		3B9C96D05A847BDD46A5569C /* MetalSurfaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAF3D54619257BD8B38F1712 /* MetalSurfaceView.swift */; };
+		4C698FF07F087000FB597FB9 /* Flight.msl in Resources */ = {isa = PBXBuildFile; fileRef = AE05F3DE185D59314156CEAB /* Flight.msl */; };
+		598B3E750CC23248293A585F /* Flight.msl in Resources */ = {isa = PBXBuildFile; fileRef = AE05F3DE185D59314156CEAB /* Flight.msl */; };
+		6164454E4AAAF2AC85E00A74 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0AD722D683DAB01158DC0DDB /* Assets.xcassets */; };
+		74E9AA24B052EA8EA7677980 /* Branding.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B1E3824001BB397588190B2C /* Branding.xcassets */; };
+		8B1142CCD55071484E801137 /* ViewerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DC08D35298080B3A1739E5E /* ViewerModel.swift */; };
+		B0EA30EE1B04730998D0594A /* FlightRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B27E1BF6AD7E125DE181394E /* FlightRenderer.swift */; };
+		B9C08078FD4375F5F9487D33 /* FlightTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C407E11825F1F792FEA07716 /* FlightTests.swift */; };
+		D3BD61BF762F0DA529D0D7AC /* FrameExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8522240DE1F3240E19435A16 /* FrameExporter.swift */; };
+		DBE0820E4B8F3798F2B2019A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5F234D112F46B1DBC353ACD7 /* PrivacyInfo.xcprivacy */; };
+		DEEBCF8C50B9B1C895A18C81 /* ViewerRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B8FFCE8BF31BDF06E43649A /* ViewerRootView.swift */; };
+		ED2A9164D1EDB0E0858AD67E /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2979ADF5D13D922A974E8E94 /* Session.swift */; };
+		FD4A92D8EBA494A8D8546B1C /* FlightView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 253CE4D294217A1F2310FEED /* FlightView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		186C8DFF8A397538114D0F22 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D3261D9520CE78B8229023EF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 17CCE48E7D4EBF6E8F8536C2;
+			remoteInfo = Emberfall;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0AD722D683DAB01158DC0DDB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0B977744C0C8C1FC15DE2BD7 /* Viewer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Viewer.entitlements; sourceTree = "<group>"; };
+		16DA3DECFA9074CEF518CA0A /* Emberfall.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Emberfall.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2026A23F0E42BB5DD3C36A43 /* ViewerWindowBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerWindowBridge.swift; sourceTree = "<group>"; };
+		253CE4D294217A1F2310FEED /* FlightView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightView.swift; sourceTree = "<group>"; };
+		2979ADF5D13D922A974E8E94 /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
+		3B8FFCE8BF31BDF06E43649A /* ViewerRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerRootView.swift; sourceTree = "<group>"; };
+		3DC08D35298080B3A1739E5E /* ViewerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerModel.swift; sourceTree = "<group>"; };
+		5F234D112F46B1DBC353ACD7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		8522240DE1F3240E19435A16 /* FrameExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameExporter.swift; sourceTree = "<group>"; };
+		A816087167A95BEAAA5449E6 /* ViewerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerApp.swift; sourceTree = "<group>"; };
+		AE05F3DE185D59314156CEAB /* Flight.msl */ = {isa = PBXFileReference; path = Flight.msl; sourceTree = "<group>"; };
+		B1E3824001BB397588190B2C /* Branding.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Branding.xcassets; sourceTree = "<group>"; };
+		B27E1BF6AD7E125DE181394E /* FlightRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightRenderer.swift; sourceTree = "<group>"; };
+		BAF3D54619257BD8B38F1712 /* MetalSurfaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalSurfaceView.swift; sourceTree = "<group>"; };
+		C407E11825F1F792FEA07716 /* FlightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightTests.swift; sourceTree = "<group>"; };
+		CBF3E2C13269763BFFCFB1B0 /* EmberfallUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = EmberfallUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D5C81777DF4A6A38AE2B8D72 /* EmberfallMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EmberfallMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E597460073B44AE528823024 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		35EC5C34CFF42A2764FDBB69 /* TV */ = {
+			isa = PBXGroup;
+			children = (
+				B1E3824001BB397588190B2C /* Branding.xcassets */,
+				253CE4D294217A1F2310FEED /* FlightView.swift */,
+				E597460073B44AE528823024 /* Info.plist */,
+				2979ADF5D13D922A974E8E94 /* Session.swift */,
+			);
+			path = TV;
+			sourceTree = "<group>";
+		};
+		4ADAEEA56DEF6CB5E5BCA43E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AE05F3DE185D59314156CEAB /* Flight.msl */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		683208C279D3D2694AFE7164 = {
+			isa = PBXGroup;
+			children = (
+				4ADAEEA56DEF6CB5E5BCA43E /* Resources */,
+				D45788650ED4E4ECA52D3813 /* Shared */,
+				35EC5C34CFF42A2764FDBB69 /* TV */,
+				86E647957D405AB7F3D6E80F /* TVTests */,
+				719A8D981E512B8BDE37806A /* Viewer */,
+				D4C36A1FBC8A335F69F44B4B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		719A8D981E512B8BDE37806A /* Viewer */ = {
+			isa = PBXGroup;
+			children = (
+				0AD722D683DAB01158DC0DDB /* Assets.xcassets */,
+				8522240DE1F3240E19435A16 /* FrameExporter.swift */,
+				BAF3D54619257BD8B38F1712 /* MetalSurfaceView.swift */,
+				0B977744C0C8C1FC15DE2BD7 /* Viewer.entitlements */,
+				A816087167A95BEAAA5449E6 /* ViewerApp.swift */,
+				3DC08D35298080B3A1739E5E /* ViewerModel.swift */,
+				3B8FFCE8BF31BDF06E43649A /* ViewerRootView.swift */,
+				2026A23F0E42BB5DD3C36A43 /* ViewerWindowBridge.swift */,
+			);
+			path = Viewer;
+			sourceTree = "<group>";
+		};
+		86E647957D405AB7F3D6E80F /* TVTests */ = {
+			isa = PBXGroup;
+			children = (
+				C407E11825F1F792FEA07716 /* FlightTests.swift */,
+			);
+			path = TVTests;
+			sourceTree = "<group>";
+		};
+		D45788650ED4E4ECA52D3813 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				B27E1BF6AD7E125DE181394E /* FlightRenderer.swift */,
+				5F234D112F46B1DBC353ACD7 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		D4C36A1FBC8A335F69F44B4B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				16DA3DECFA9074CEF518CA0A /* Emberfall.app */,
+				D5C81777DF4A6A38AE2B8D72 /* EmberfallMac.app */,
+				CBF3E2C13269763BFFCFB1B0 /* EmberfallUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		17CCE48E7D4EBF6E8F8536C2 /* Emberfall */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 687DE46C39679F4175E3A546 /* Build configuration list for PBXNativeTarget "Emberfall" */;
+			buildPhases = (
+				46C2721AD7EA9136A9860BC2 /* Sources */,
+				F44AC24ACF5C564585D1570D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Emberfall;
+			packageProductDependencies = (
+			);
+			productName = Emberfall;
+			productReference = 16DA3DECFA9074CEF518CA0A /* Emberfall.app */;
+			productType = "com.apple.product-type.application";
+		};
+		37761DBC438224EB644626FE /* EmberfallMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 78BA595356AC7C2213302BEE /* Build configuration list for PBXNativeTarget "EmberfallMac" */;
+			buildPhases = (
+				BAB7B0B4ED8EBE1E4221A79A /* Sources */,
+				D2662763CC672FFCA9ED0B87 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = EmberfallMac;
+			packageProductDependencies = (
+			);
+			productName = EmberfallMac;
+			productReference = D5C81777DF4A6A38AE2B8D72 /* EmberfallMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		636CBE6A45D20A619354A9E0 /* EmberfallUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D488992F6EBE68607BEFA03A /* Build configuration list for PBXNativeTarget "EmberfallUITests" */;
+			buildPhases = (
+				88C38A8133B35D9D8EBE3890 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA3819E1E5CE30F52E0F3D6F /* PBXTargetDependency */,
+			);
+			name = EmberfallUITests;
+			packageProductDependencies = (
+			);
+			productName = EmberfallUITests;
+			productReference = CBF3E2C13269763BFFCFB1B0 /* EmberfallUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D3261D9520CE78B8229023EF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					636CBE6A45D20A619354A9E0 = {
+						TestTargetID = 17CCE48E7D4EBF6E8F8536C2;
+					};
+				};
+			};
+			buildConfigurationList = CED6EF158C900E53090FDC8A /* Build configuration list for PBXProject "Emberfall" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 683208C279D3D2694AFE7164;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D4C36A1FBC8A335F69F44B4B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				17CCE48E7D4EBF6E8F8536C2 /* Emberfall */,
+				37761DBC438224EB644626FE /* EmberfallMac */,
+				636CBE6A45D20A619354A9E0 /* EmberfallUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D2662763CC672FFCA9ED0B87 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6164454E4AAAF2AC85E00A74 /* Assets.xcassets in Resources */,
+				4C698FF07F087000FB597FB9 /* Flight.msl in Resources */,
+				DBE0820E4B8F3798F2B2019A /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F44AC24ACF5C564585D1570D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				74E9AA24B052EA8EA7677980 /* Branding.xcassets in Resources */,
+				598B3E750CC23248293A585F /* Flight.msl in Resources */,
+				255844449B0ED103058927C2 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		46C2721AD7EA9136A9860BC2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2BC42249D196351BAC8ABFE1 /* FlightRenderer.swift in Sources */,
+				FD4A92D8EBA494A8D8546B1C /* FlightView.swift in Sources */,
+				ED2A9164D1EDB0E0858AD67E /* Session.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		88C38A8133B35D9D8EBE3890 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B9C08078FD4375F5F9487D33 /* FlightTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BAB7B0B4ED8EBE1E4221A79A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0EA30EE1B04730998D0594A /* FlightRenderer.swift in Sources */,
+				D3BD61BF762F0DA529D0D7AC /* FrameExporter.swift in Sources */,
+				3B9C96D05A847BDD46A5569C /* MetalSurfaceView.swift in Sources */,
+				334B2B49FC10E9F59424327C /* ViewerApp.swift in Sources */,
+				8B1142CCD55071484E801137 /* ViewerModel.swift in Sources */,
+				DEEBCF8C50B9B1C895A18C81 /* ViewerRootView.swift in Sources */,
+				2444FB0C37A78E12FA3BD98F /* ViewerWindowBridge.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AA3819E1E5CE30F52E0F3D6F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 17CCE48E7D4EBF6E8F8536C2 /* Emberfall */;
+			targetProxy = 186C8DFF8A397538114D0F22 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1E0DCF02B0C135C72091D45E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Emberfall;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = codes.v1be.emberfall;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+		260C90ABBE5E226AD1C34BD0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Viewer/Viewer.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_NAME = Emberfall;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		5ABCB038F5DC3E6BD19476D7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Emberfall;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = codes.v1be.emberfall;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Release;
+		};
+		5B8F334BE683D8C6D87DDF60 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = codes.v1be.emberfall.uitests;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = Emberfall;
+			};
+			name = Release;
+		};
+		9A163E2765152D37DDC8086B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Brand;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TV/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		B4924D981BBF330304835499 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = codes.v1be.emberfall.uitests;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = Emberfall;
+			};
+			name = Debug;
+		};
+		F8236C6D19C5946AEE584F37 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Viewer/Viewer.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_NAME = Emberfall;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		FC2D3C004F8AA1AB7CB65F70 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Brand;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TV/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		687DE46C39679F4175E3A546 /* Build configuration list for PBXNativeTarget "Emberfall" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FC2D3C004F8AA1AB7CB65F70 /* Debug */,
+				9A163E2765152D37DDC8086B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		78BA595356AC7C2213302BEE /* Build configuration list for PBXNativeTarget "EmberfallMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F8236C6D19C5946AEE584F37 /* Debug */,
+				260C90ABBE5E226AD1C34BD0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CED6EF158C900E53090FDC8A /* Build configuration list for PBXProject "Emberfall" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1E0DCF02B0C135C72091D45E /* Debug */,
+				5ABCB038F5DC3E6BD19476D7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D488992F6EBE68607BEFA03A /* Build configuration list for PBXNativeTarget "EmberfallUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B4924D981BBF330304835499 /* Debug */,
+				5B8F334BE683D8C6D87DDF60 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D3261D9520CE78B8229023EF /* Project object */;
+}
