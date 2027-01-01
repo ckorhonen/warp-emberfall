@@ -2,15 +2,17 @@
 
 Fly through a storm of glowing cinders. Small sparks tumble ahead while larger fragments flare and blur as they pass.
 
-**[Watch the 15-second preview (MP4)](https://github.com/ckorhonen/warp-emberfall/releases/download/mac-v1.1.0-rc.7/emberfall-1080p60.mp4)** · [Download for Mac](https://github.com/ckorhonen/warp-emberfall/releases/download/mac-v1.1.0-rc.7/emberfall-macOS.zip) · [1.1 Preview 7 and checksums](https://github.com/ckorhonen/warp-emberfall/releases/tag/mac-v1.1.0-rc.7)
+**[Download for Mac](https://github.com/ckorhonen/warp-emberfall/releases/download/mac-v1.2.0/emberfall-macOS.zip)** · [Cinematic · 24 fps](https://github.com/ckorhonen/warp-emberfall/releases/download/mac-v1.2.0/emberfall-1080p24.mp4) · [Smooth · 60 fps](https://github.com/ckorhonen/warp-emberfall/releases/download/mac-v1.2.0/emberfall-1080p60.mp4) · [Checksums](https://github.com/ckorhonen/warp-emberfall/releases/tag/mac-v1.2.0)
 
-[![Glowing fragments and cinders in a dark sky. Watch Emberfall in motion.](Docs/preview.jpg)](https://github.com/ckorhonen/warp-emberfall/releases/download/mac-v1.1.0-rc.7/emberfall-1080p60.mp4)
+[![Glowing fragments and cinders in a dark sky. Watch Emberfall in motion.](Docs/preview.jpg)](https://github.com/ckorhonen/warp-emberfall/releases/download/mac-v1.2.0/emberfall-1080p60.mp4)
 
 [Build checks](Docs/Verification.md) · [Apple TV controls](#apple-tv) · [Mac viewer](#mac-viewer)
 
 ## Install on Mac
 
 Unzip **emberfall-macOS.zip** and double-click **Emberfall.saver**. Choose **Install for this user** if prompted, then select **Emberfall** in System Settings under Screen Saver. The download is signed and notarized for Apple silicon and Intel Macs with Metal on macOS 13 or later.
+
+Open **Options** and choose **Cinematic (24 fps)** or **Smooth (60 fps)**, then save. Smooth is the default. Both modes cover the same distance in the same time. The small settings preview normally runs at up to 30 fps.
 
 To uninstall, select a different screen saver and remove `Emberfall.saver` from `~/Library/Screen Savers/`.
 
@@ -37,6 +39,7 @@ Open **Emberfall.xcodeproj** and select **Emberfall** on a tvOS 17 or later simu
 | Embers | 35–160% |
 | Heat | 40–160% |
 | Brightness | 35–100% |
+| Frame rate | Smooth 60 fps (default) or Cinematic 24 fps |
 | Sleep timer | Off, 15, 30, 60 or 90 minutes |
 
 ![Apple TV simulator controls](Docs/controls.jpg)
